@@ -1,0 +1,46 @@
+// Import mazer Variables
+@import "./variables";
+
+// Bootstrap + Icons
+$bootstrap-icons-font-src: url('~bootstrap-icons/font/fonts/bootstrap-icons.woff2') format("woff") !default;
+@import "~bootstrap/scss/bootstrap";
+@import "~bootstrap-icons/font/bootstrap-icons";
+
+// Fix icon placement
+body .bi::before, [class^=bi-]::before, [class*=" bi-"]::before {
+    vertical-align: sub;
+}
+
+// Import fonts
+@import "./fonts";
+
+// Perfect Scrollbar
+@import "~perfect-scrollbar/css/perfect-scrollbar.css";
+
+// Mazer CSS
+@import "./mazer";
+
+// Custom override to fix sidebar hover text color
+.sidebar-wrapper .sidebar-item .sidebar-link:hover {
+  color: #212529 !important; // This is the value of $gray-900
+
+  // Also ensures the icon inside the link changes color too
+  i, svg {
+    color: #212529 !important;
+  }
+}
+
+// Custom styles for circular stat boxes
+.stats-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50% !important; // This is what makes it a circle!
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  // Make the icons inside a little bigger
+  i {
+    font-size: 2rem;
+  }
+}
